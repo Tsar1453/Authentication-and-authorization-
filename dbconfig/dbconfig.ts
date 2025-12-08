@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-export async function connect(){
+export function connect(){
     try {
         mongoose.connect(process.env.MONGO_URI!); //Removed await for invoking buffering feature of mongoose
         const connection =mongoose.connection;

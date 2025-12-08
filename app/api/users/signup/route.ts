@@ -2,6 +2,7 @@ import {connect} from '@/dbconfig/dbconfig';
 import User from '@/models/userModel.js';
 import { NextRequest,NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
+import { sendEmail } from '@/helper/mailer';
 
 connect();
 
@@ -25,6 +26,7 @@ export async function POST (request:NextRequest){
             password:hashedPassword
         })
         const savedUser=await newUser.save();
+        await sendEmail({email,emailType:'VERIFY',userId:savedUser._id});
         return NextResponse.json({
             success:true,
             savedUser,
@@ -35,7 +37,7 @@ export async function POST (request:NextRequest){
         return NextResponse.json({
             error:error.message,
         },{
-            status:400
+            status:435
         })
     }
 } 
