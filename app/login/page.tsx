@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
-export default function SignUp(){
+export default function Login(){
     const router=useRouter();
     const [user,setUser]=useState({
         email:'',
@@ -29,7 +29,7 @@ export default function SignUp(){
             toast.success('login success');
             router.push('/profile');
         } catch (error:any) {
-            console.log('login failed'+error.message);
+            console.log('login failed'+error);
             toast.error(error.message);
         } finally{
             setLoading(false);
@@ -39,7 +39,7 @@ export default function SignUp(){
         <div className="flex flex-col items-center justify-center 
         min-h-screen py-2">
             <h1>
-                {loading?'Processing':'Login'}
+                {loading?'Processing' : 'Login'}
             </h1>
             <hr /> 
             <label htmlFor="email">email</label>

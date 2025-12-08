@@ -30,7 +30,7 @@ export async function POST(request:NextRequest){
             email:user.email,
             password:user.password
         }
-        const token=await jwt.sign(payload,process.env.TOKEN_SECRET!,{expiresIn:'1d'});
+        const token=jwt.sign(payload,process.env.TOKEN_SECRET!,{expiresIn:'1d'});
         const response=NextResponse.json({
             message:'Login successful',
             success:true
@@ -41,7 +41,7 @@ export async function POST(request:NextRequest){
         return response;
     } catch (error:any) {
         return NextResponse.json({
-            error:error.message
+            error:`Something broken ${error.message}`,
         },{
             status:400
         })
