@@ -35,6 +35,7 @@ export default function Login(){
             setLoading(false);
         }
     };
+    const forgotPassword=()=>router.push('/forgotPassword');
     return (
         <div className="flex flex-col items-center justify-center 
         min-h-screen py-2">
@@ -66,6 +67,12 @@ export default function Login(){
             rounded-lg mb-4 focus:outline-none
             focus:border-gray-600"
             >{buttonDisabled?"Not login":"Login"}</button>
+            <button
+            onClick={forgotPassword}
+            className="p-2 border border-gray-300 
+            rounded-lg mb-4 focus:outline-none
+            focus:border-gray-600"
+            >Forgot Password</button>
             <Link href='/signup'>Visit here for signup</Link>
         </div>
     )
