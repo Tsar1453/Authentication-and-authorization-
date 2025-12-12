@@ -13,7 +13,7 @@ export default function UserProfile({ params }: any){
             toast.success('logged out succesfuly!!');
             router.push('/login');
         } catch (error:any) {
-            toast.error(error.message);
+            toast.error(error.response.data.error);
             console.log(error.message);
         }
     }

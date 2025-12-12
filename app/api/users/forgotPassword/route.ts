@@ -10,6 +10,9 @@ export async function POST(request:NextRequest){
                                 {email:requestBody.email}:
                                     {username:requestBody.username};
         const user=await User.findOne(data).select('-password');
+        if(!user){
+            throw new Error('User not found!');
+        }
         const response=await sendEmail({email:user.email,emailType:'changePassword',userId:user._id});
         return NextResponse.json({
             message:'successfully retrived user credentials from request',

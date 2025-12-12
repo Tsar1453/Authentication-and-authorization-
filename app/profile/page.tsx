@@ -3,7 +3,7 @@ import axios from "axios";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import toast from "react-hot-toast";
+import toast, { Toaster } from "react-hot-toast";
 
 export default function ProfilePage(){
     const router=useRouter();
@@ -14,8 +14,7 @@ export default function ProfilePage(){
                 toast.success('logged out succesfuly!!');
                 router.push('/login');
             } catch (error:any) {
-                toast.error(error.message);
-                console.log(error.message);
+                toast.error(error.response.data.error);
             }
     }
     const getName=async()=>{
@@ -43,6 +42,7 @@ export default function ProfilePage(){
             >{name === 'Nothing'?'Nothing':
             <Link href={`/profile/${name}`}>{name}</Link>
             }</button>
+            <Toaster/>
         </div>
     )
 }

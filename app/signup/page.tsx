@@ -4,7 +4,7 @@ import axios from "axios";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
-import toast from "react-hot-toast";
+import toast, { Toaster } from "react-hot-toast";
 
 export default function SignUp(){
     const router=useRouter();
@@ -30,7 +30,7 @@ export default function SignUp(){
             router.push('/login');
         } catch (error:any) {
             console.log(error);
-            toast.error(error.message);
+            toast.error(error.response.data.error);
         }finally{
             setLoading(false);
         }
@@ -76,6 +76,7 @@ export default function SignUp(){
             focus:border-gray-600"
             >{buttonDisabled?'No signup':'signUp'}</button>
             <Link href='/login'>Visit here for login</Link>
+            <Toaster/>
         </div>
     )
 }

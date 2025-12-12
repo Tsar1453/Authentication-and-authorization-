@@ -12,11 +12,7 @@ export async function POST (request:NextRequest){
         const {username,email,password}=reqBody;
         const user=await User.findOne({email});
         if(user){
-            return NextResponse.json({
-                error:'User already exists'
-            },{
-                status:400
-            })
+            throw new Error('user exists!')
         }
         const salt=await bcrypt.genSalt(10);
         const hashedPassword=await bcrypt.hash(password,salt);
