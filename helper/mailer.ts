@@ -5,12 +5,12 @@ import bcrypt from 'bcryptjs';
 export const sendEmail=async({email,emailType,userId}:any)=>{
     try {
         const hashedToken=await bcrypt.hash(userId.toString(),10);
-        if(emailType==='VERIFY'){
+        if(emailType==='verifyemail'){
             await User.findByIdAndUpdate(userId,{
                 verifyToken:hashedToken,
                 verifyTokenExpiry:Date.now()+3600000
             })
-        }else if(emailType === 'RESET'){
+        }else if(emailType === 'changePassword'){
             await User.findByIdAndUpdate(userId,{
                 forgotPasswordToken:hashedToken,
                 forgotPasswordTokenExpiry:Date.now()+3600000
@@ -27,9 +27,9 @@ export const sendEmail=async({email,emailType,userId}:any)=>{
         const mailOptions={
             from:'amanshaikh1289@gmail.com',
             to:email,
-            subject:emailType==="VERIFY"?'verify your email':'reset your password',
-            html: `<p>Click <a href="${process.env.domain}/verifyemail?token=${hashedToken}">here</a>
-            to ${emailType === 'VERIFY' ? 'verify your email':'reset your password'}</p>`
+            subject:emailType==="verifyemail"?'verify your email':'reset your password',
+            html: `<p>Click <a href="${process.env.domain}/${emailType}?token=${hashedToken}">here</a>
+            to ${emailType === 'verifyemail' ? 'verify your email':'reset your password'}</p>`
         }
         const mailResponse=await transporter.sendMail(mailOptions);
         return mailResponse;

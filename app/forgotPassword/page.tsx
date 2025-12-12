@@ -9,12 +9,15 @@ export default function forgotPassword(){
     const [username,setUsername]=useState('');
     const handleSubmit=async(e:any)=>{
         e.preventDefault();
-        if(email.length===0 && username.length === 0){
+        if((email.length===0 && username.length === 0) || 
+            (email.length!=0 && username.length!==0)){
             toast.error('Please enter either username or password!');
             console.log('noting will happen')
             return;
         }
         const response=await axios.post('/api/users/forgotPassword',{email,username});
+        setUsername('');
+        setEmail('');
         console.log(response.data); 
     }
     return (
@@ -42,7 +45,9 @@ export default function forgotPassword(){
                     >Username:</label>
                     <input type="text" name="" id="username" placeholder="Please enter your username" 
                     className="p-2 border border-gray-300 rounded-lg mb-4
-            focus:outline-none focus:border-gray-600"
+                    focus:outline-none focus:border-gray-600"
+                    value={username}
+                    onChange={e=>setUsername(e.target.value)}
                     />
                 </div>
                 <button type="submit"
