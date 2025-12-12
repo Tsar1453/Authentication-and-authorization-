@@ -14,7 +14,7 @@ export async function POST(request:NextRequest){
             return NextResponse.json({
                 message:'User not found!!'
             },{
-                status:400
+                status:457
             })
         }
         const validPassword= await bcryptjs.compare(password,user.password);
@@ -22,7 +22,7 @@ export async function POST(request:NextRequest){
             return NextResponse.json({
                 error:'Invalid password'
             },{
-                status:400
+                status:447
             })
         }
         const payload={
@@ -43,7 +43,7 @@ export async function POST(request:NextRequest){
         return NextResponse.json({
             error:`Something broken ${error.message}`,
         },{
-            status:400
+            status:437
         })
     }
 }
