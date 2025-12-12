@@ -11,19 +11,11 @@ export async function POST(request:NextRequest){
         const {email,password}=userBody;
         const user=await User.findOne({email});
         if(!user){
-            return NextResponse.json({
-                message:'User not found!!'
-            },{
-                status:457
-            })
+            throw new Error('Invalid User');
         }
         const validPassword= await bcryptjs.compare(password,user.password);
         if(!validPassword){
-            return NextResponse.json({
-                error:'Invalid password'
-            },{
-                status:447
-            })
+            throw new Error('Invalid password!!');
         }
         const payload={
             id:user._id,
@@ -41,7 +33,7 @@ export async function POST(request:NextRequest){
         return response;
     } catch (error:any) {
         return NextResponse.json({
-            error:`Something broken ${error.message}`,
+            error:error.message,
         },{
             status:437
         })

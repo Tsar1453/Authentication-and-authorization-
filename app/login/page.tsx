@@ -4,7 +4,8 @@ import axios from "axios";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
-import toast from "react-hot-toast";
+import toast, { Toaster } from "react-hot-toast";
+
 
 export default function Login(){
     const router=useRouter();
@@ -29,8 +30,8 @@ export default function Login(){
             toast.success('login success');
             router.push('/profile');
         } catch (error:any) {
-            console.log('login failed'+error);
-            toast.error(error.message);
+            console.log(error);
+            toast.error(error.response.data.error);
         } finally{
             setLoading(false);
         }
@@ -74,6 +75,7 @@ export default function Login(){
             focus:border-gray-600"
             >Forgot Password</button>
             <Link href='/signup'>Visit here for signup</Link>
+            <Toaster/>
         </div>
     )
 }
